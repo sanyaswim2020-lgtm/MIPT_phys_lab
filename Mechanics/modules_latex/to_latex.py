@@ -32,11 +32,16 @@ def save_formulas(equations):
     Returns:
         None    
     """
+def save_formulas(equations):
+    """
+    Сохраняет формулы из .py/.ipynb в .tex с автонумерацией средствами LaTeX.
+    """
     text = ''
     for equation in equations:
         display(equation)
-        text += r'\[\displaystyle ' + sp.latex(equation) + r'\]' + r'\vspace{4mm}' + '\n'
+        text += r'\begin{equation}' + '\n' + sp.latex(equation) + '\n' + r'\end{equation}\vspace{4mm}' + '\n'
     _append_to_latex(text)
+
 
 def error_formulas(name, expression, variables):
     # Эта функция не производит запись в файл, оставляем без изменений[cite: 1]
@@ -110,3 +115,13 @@ def save_figure(
         '\\end{figure}\n'
     )
     _append_to_latex(text)
+
+def save_mix(ls: list):
+    for i in ls:
+        if isinstance(i, sp.Basic):  
+            save_formulas([i])
+        elif isinstance(i, str):
+            save_text(i)
+        elif isinstance(i, pd.DataFrame):
+            save_table(i)
+    
