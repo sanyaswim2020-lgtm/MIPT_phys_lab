@@ -1,8 +1,9 @@
-\documentclass[12pt]{extarticle}
+\documentclass[12pt,a4paper]{extarticle}
 \usepackage{array}
 \usepackage{booktabs} % array, booktabs to enhance tables
 \usepackage{spreadtab} % to calculate into the table
-\usepackage[T1]{fontenc} % addings to font
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc} % addings to font
 \usepackage[Russian]{babel}
 \usepackage{numprint} % to create beautiful numbers
 \usepackage[margin=3cm]{geometry}
@@ -10,13 +11,16 @@
 \usepackage{xfp}
 \usepackage{amsmath}
 \usepackage{graphicx}
+\usepackage{underscore}
+\setlength{\emergencystretch}{2em}
 
 \begin{document}
 \author{Осипов Александр Б06-604}
-\title{Лабораторная работа 1.2.4. Опеределение главных моментов инерции с помощью крутильных колебаний}
+\title{Лабораторная работа 1.2.4. Определение главных моментов инерции с помощью крутильных колебаний}
+\maketitle
 \section{Цель}
 
-Измеренить периоды крутильных колебаний рамки при различных положениях закрепленного в ней тела.
+Измерить периоды крутильных колебаний рамки при различных положениях закрепленного в ней тела.
 Проверить теоретическую зависимость между периодами крутильных колебаний тела относительно разных осей.
 
 \section{Оборудование}
@@ -25,7 +29,11 @@
 
 \input{export/master_output.tex}
 
+\section{Вывод}
 
-\vspace{5mm}
+Расхождения измеренных и расчётных периодов не превышают $0.7\%$ для параллелепипеда
+и $0.2\%$ для куба. Построены сечения эллипсоида инерции и найдены отношения главных
+моментов. Для куба моменты инерции вдоль измеренных направлений различаются не более
+чем на $1.5\%$: его эллипсоид инерции близок к сфере, как и ожидается по симметрии.
 
 \end{document}

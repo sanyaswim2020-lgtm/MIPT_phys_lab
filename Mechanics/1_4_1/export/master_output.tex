@@ -1,0 +1,228 @@
+% Автоматически сгенерированный файл
+\par\noindent \section{Теоретическая часть}\par\vspace{4mm}
+\par\noindent Период физического маятника:\par\vspace{4mm}
+\begin{equation}
+T = \frac{2 \pi \sqrt{a^{2} + \frac{l^{2}}{12}}}{\sqrt{a} \sqrt{g}}
+\end{equation}\vspace{4mm}
+
+\par\noindent Ускорение свободного падения по отдельному измерению:\par\vspace{4mm}
+\begin{equation}
+g = \frac{\pi^{2} \left(12 a^{2} + l^{2}\right)}{3 T^{2} a}
+\end{equation}\vspace{4mm}
+
+\par\noindent \section{Ход работы}\par\vspace{4mm}
+\par\noindent Работа выполнена с использованием ИИ-агента.\par\vspace{4mm}
+\par\noindent \subsection{Параметры установки}\par\vspace{4mm}
+\par\noindent Длина стержня $l=1$ м; масса стержня $1022.1$ г; масса призмы $74.9$ г.\par\vspace{4mm}
+\par\noindent Расстояния рассчитаны по формуле $a=s-l/2$.\par\vspace{4mm}
+\par\noindent Время 20 колебаний, с:\par\vspace{4mm}
+\par
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{cccccccc}
+\toprule
+t_1 & t_2 & t_3 & t_4 & t_5 & t_6 & t_7 & t_8 \\
+\midrule
+31.59 & 30.53 & 30.69 & 32.21 & 37.06 & 45.47 & 81.41 & 30.44 \\
+31.5 & 30.53 & 30.71 & 32.16 & 37.06 & 45.16 & 81.66 & 30.25 \\
+31.75 & 30.56 & 30.68 & 32.18 & 37.09 & 45.35 & 81.7 & 30.3 \\
+\bottomrule
+\end{tabular}
+}
+\begin{center}
+\noindent\makebox[\linewidth][c]{%
+\ifdim\wd0>\linewidth
+    \resizebox{\linewidth}{!}{\box0}
+\else
+    \box0
+\fi
+}
+\end{center}
+\endgroup
+
+\par\noindent \subsection{Периоды и погрешности измерений}\par\vspace{4mm}
+\par\noindent Период и погрешность среднего ($n=20$, $N=3$, $s_t$ --- выборочное стандартное отклонение времени):\par\vspace{4mm}
+\begin{equation}
+T = \frac{t}{n}
+\end{equation}\vspace{4mm}
+\begin{equation}
+\sigma_{T} = \frac{s_{t}}{\sqrt{N} n}
+\end{equation}\vspace{4mm}
+
+\par\noindent Для линейки $\sigma_s=\sigma_l=0.5$ мм. Инструментальной погрешностью секундомера пренебрегаем.\par\vspace{4mm}
+\par\noindent Средние периоды и погрешности:\par\vspace{4mm}
+\par
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{cccc}
+\toprule
+a, см & Период, с & $\sigma_T$, с & $\epsilon_T$, \% \\
+\midrule
+19.6 & 1.5807 & 0.0037 & 0.23 \\
+26.0 & 1.527 & 0.0005 & 0.03 \\
+34.0 & 1.5347 & 0.0004 & 0.03 \\
+45.9 & 1.6092 & 0.0007 & 0.05 \\
+11.3 & 1.8535 & 0.0005 & 0.03 \\
+7.0 & 2.2663 & 0.0045 & 0.2 \\
+2.0 & 4.0795 & 0.0045 & 0.11 \\
+28.8 & 1.5165 & 0.0028 & 0.19 \\
+\bottomrule
+\end{tabular}
+}
+\begin{center}
+\noindent\makebox[\linewidth][c]{%
+\ifdim\wd0>\linewidth
+    \resizebox{\linewidth}{!}{\box0}
+\else
+    \box0
+\fi
+}
+\end{center}
+\endgroup
+
+\par\noindent \clearpage\par\vspace{4mm}
+\par\noindent \subsection{Зависимость периода от положения подвеса}\par\vspace{4mm}
+\par\noindent Положение минимума:\par\vspace{4mm}
+\begin{equation}
+a_{min} = \frac{\sqrt{3} l}{6}
+\end{equation}\vspace{4mm}
+
+\par\noindent $a_{min,theor}=28.9\;\text{см}$\par\vspace{4mm}
+\par\noindent $a_{min,exp}=28.8\;\text{см},\quad T_{min,exp}=1.5165\;\text{с}$\par\vspace{4mm}
+\par\noindent Указана точка с наименьшим измеренным периодом.\par\vspace{4mm}
+\par
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.8\textheight,keepaspectratio]{export/period_vs_a.pdf}
+    \caption{Период физического маятника в зависимости от расстояния до центра стержня.}
+    \label{fig:period-a}
+\end{figure}
+
+\par\noindent \subsection{Линеаризация и МНК}\par\vspace{4mm}
+\par\noindent Линеаризация: $u=T^2a$, $v=a^2$. Уравнение прямой:\par\vspace{4mm}
+\begin{equation}
+u = b + k v
+\end{equation}\vspace{4mm}
+
+\par\noindent \Needspace{10\baselineskip}Ускорение свободного падения по наклону и его статистическая погрешность:\par\vspace{4mm}
+\begin{equation}
+g = \frac{4 \pi^{2}}{k}
+\end{equation}\vspace{4mm}
+\begin{equation}
+\sigma_{g} = \frac{4 \pi^{2} \sigma_{k}}{k^{2}}
+\end{equation}\vspace{4mm}
+
+\par\noindent Коэффициенты МНК и ошибки по остаткам:\par\vspace{4mm}
+\par\noindent $k=(4.041\pm0.022)\;\text{с}^2/\text{м}$\par\vspace{4mm}
+\par\noindent $b=(0.334\pm0.002)\;\text{м с}^2$\par\vspace{4mm}
+\par\noindent $R^2=0.9998$\par\vspace{4mm}
+\par\noindent График $v(u)$ с прямой $v=(u-b)/k$:\par\vspace{4mm}
+\par
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth,height=0.8\textheight,keepaspectratio]{export/linearized_pendulum.pdf}
+    \caption{Линеаризация зависимости периода от положения подвеса.}
+    \label{fig:linearized}
+\end{figure}
+
+\par\noindent \Needspace{16\baselineskip}\subsection{Сравнение способов определения g}\par\vspace{4mm}
+\par\noindent Прямой расчёт для каждого положения подвеса:\par\vspace{4mm}
+\par
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{ccc}
+\toprule
+a, см & T, с & g, м/с$^2$ \\
+\midrule
+19.6 & 1.5807 & 9.81 \\
+26.0 & 1.527 & 9.83 \\
+34.0 & 1.5347 & 9.81 \\
+45.9 & 1.6092 & 9.77 \\
+11.3 & 1.8535 & 9.77 \\
+7.0 & 2.2663 & 9.69 \\
+2.0 & 4.0795 & 9.93 \\
+28.8 & 1.5165 & 9.91 \\
+\bottomrule
+\end{tabular}
+}
+\begin{center}
+\noindent\makebox[\linewidth][c]{%
+\ifdim\wd0>\linewidth
+    \resizebox{\linewidth}{!}{\box0}
+\else
+    \box0
+\fi
+}
+\end{center}
+\endgroup
+
+\par\noindent Среднее значение и результат МНК:\par\vspace{4mm}
+\par\noindent $g_{\mathrm{mean}}=(9.82\pm0.05)\;\text{м/с}^2$\par\vspace{4mm}
+\par\noindent $g_{\mathrm{MNK}}=(9.77\pm0.07)\;\text{м/с}^2$\par\vspace{4mm}
+\par\noindent Погрешности линейки и разброса сложены квадратично; оценка приближённая.\par\vspace{4mm}
+\par\noindent Влияние призмы не учтено. По методике поправка при $a\sim10$ см достигает $1\%$.\par\vspace{4mm}
+\par\noindent \clearpage\par\vspace{4mm}
+\par\noindent \subsection{Приведённая длина и сравнение маятников}\par\vspace{4mm}
+\par\noindent Приведённая длина:\par\vspace{4mm}
+\begin{equation}
+l_{pr} = a + \frac{l^{2}}{12 a}
+\end{equation}\vspace{4mm}
+
+\par\noindent $a=26\;\text{см}$\par\vspace{4mm}
+\par\noindent $l_{pr}=(58.05\pm0.04)\;\text{см}$\par\vspace{4mm}
+\par\noindent Измерения математического маятника:\par\vspace{4mm}
+\par
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{ccc}
+\toprule
+n & t, с & T, с \\
+\midrule
+20 & 30.53 & 1.5265 \\
+20 & 30.56 & 1.528 \\
+20 & 30.33 & 1.5165 \\
+\bottomrule
+\end{tabular}
+}
+\begin{center}
+\noindent\makebox[\linewidth][c]{%
+\ifdim\wd0>\linewidth
+    \resizebox{\linewidth}{!}{\box0}
+\else
+    \box0
+\fi
+}
+\end{center}
+\endgroup
+
+\par\noindent Средние периоды и их погрешности, с:\par\vspace{4mm}
+\par
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{ccc}
+\toprule
+Маятник & T, с & $\sigma_T$, с \\
+\midrule
+Математический & 1.5237 & 0.0036 \\
+Физический, a = 26 см & 1.527 & 0.0005 \\
+\bottomrule
+\end{tabular}
+}
+\begin{center}
+\noindent\makebox[\linewidth][c]{%
+\ifdim\wd0>\linewidth
+    \resizebox{\linewidth}{!}{\box0}
+\else
+    \box0
+\fi
+}
+\end{center}
+\endgroup
+
+\par\noindent Разность периодов:\par\vspace{4mm}
+\par\noindent $T_{math}-T_{phys}=(-0.0033\pm0.0036)\;\text{с}$\par\vspace{4mm}
+\par\noindent Периоды согласуются в пределах двух стандартных погрешностей.\par\vspace{4mm}
+\par\noindent \section{Вывод}\par\vspace{4mm}
+\par\noindent Зависимость $T(a)$ имеет минимум при $a\approx28.8$ см; теоретическое значение --- $28.9$ см. Линеаризованные данные описываются прямой.\par\vspace{4mm}
+\par\noindent Получено $g\approx9.8$ м/с$^2$. Результаты прямого расчёта и МНК близки.\par\vspace{4mm}
+\par\noindent Периоды физического и математического маятников при приведённой длине согласуются в пределах погрешности.\par\vspace{4mm}

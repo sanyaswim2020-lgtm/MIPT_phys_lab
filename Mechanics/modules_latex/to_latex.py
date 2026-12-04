@@ -1,5 +1,7 @@
 import sympy as sp
 from pathlib import Path
+import pandas as pd
+import numpy as np
 
 # Дефолтный путь к .tex файлу, куда будут аппендиться данные: export/master_output.tex
 export_dir = Path('./export') 
@@ -58,13 +60,15 @@ def error_formulas(name, expression, variables):
     equations.append(sp.Eq(sp.Symbol(r'\sigma_{' + sp.latex(result) + '}'), error))
     return equations
 
-def save_table(table, column_format: str):
+def save_table(table, column_format='c', max_columns=8, max_rows=25):
     """
     Переводит Pandas.DataFrame в Latex формат.
 
     Args:
         table: Pandas.DataFrame.
-        column_format: расположение данных в столбцах таблицы ('c', 'r', 'l')
+        column_format: расположение данных в столбцах таблицы ('c', 'r', 'l').
+        max_columns: максимальное число столбцов в одном блоке.
+        max_rows: максимальное число строк в одном блоке.
     
     Returns:
         None.
@@ -73,19 +77,54 @@ def save_table(table, column_format: str):
     if table.shape[1] == 0:
         return "Нельзя перевести пустую таблицу"
 
-    latex = table.to_latex(
-        index=False,
-        escape=False,
-        float_format=str,
-        column_format=column_format * table.shape[1],
-    )
+    if max_columns < 1 or max_rows < 1:
+        raise ValueError('Размер блока таблицы должен быть положительным')
 
-    _append_to_latex(
-        '\\par\n'
-        '\\begin{center}\n'
-        + latex
-        + '\\end{center}\n'
-    )
+    # tabular не переносит столбцы автоматически. Поэтому широкую таблицу
+    # делим на блоки по столбцам и выводим их друг под другом.
+    # Ограничение строк позволяет переносить длинную таблицу между блоками.
+    for row_start in range(0, max(len(table), 1), max_rows):
+        for column_start in range(0, table.shape[1], max_columns):
+            block = table.iloc[
+                row_start:row_start + max_rows,
+                column_start:column_start + max_columns,
+            ]
+            latex = block.to_latex(
+                index=False,
+                escape=False,
+                float_format=str,
+                column_format=column_format * block.shape[1],
+            )
+
+            continuation = ''
+            if row_start > 0 or column_start > 0:
+                continuation = 'Продолжение таблицы.\\par\n'
+
+            # Измеряем ширину готового блока средствами LaTeX.
+            # Если даже блок шире строки, уменьшаем только этот блок.
+            # Нужен graphicx, который используется и для рисунков.
+            # column_format='c' центрирует текст внутри столбцов.
+            # makebox отдельно центрирует весь блок на ширине страницы:
+            # один box0 в вертикальном режиме мог оставаться у левого края.
+            text = (
+                '\\par\n'
+                '\\begingroup\n'
+                '\\setbox0=\\hbox{%\n'
+                + latex
+                + '}\n'
+                '\\begin{center}\n'
+                + continuation
+                + '\\noindent\\makebox[\\linewidth][c]{%\n'
+                '\\ifdim\\wd0>\\linewidth\n'
+                '    \\resizebox{\\linewidth}{!}{\\box0}\n'
+                '\\else\n'
+                '    \\box0\n'
+                '\\fi\n'
+                '}\n'
+                '\\end{center}\n'
+                '\\endgroup\n'
+            )
+            _append_to_latex(text)
 
 
 def save_results(lines):
@@ -101,15 +140,20 @@ def save_figure(
     caption='',
     label='',
     width=r'0.7\textwidth',
+    placement='!htbp',
 ):
+    """Сохраняет рисунок и разрешает LaTeX перенести его целиком."""
     img_name = f"{export_dir}/{filename_pdf}.pdf"
     fig.savefig(img_name, format='pdf', bbox_inches='tight')
 
+    # [H] жёстко привязывал рисунок к месту вызова. [!htbp] разрешает
+    # поставить его здесь, сверху, снизу или на отдельной странице.
+    # Ограничение высоты оставляет место для подписи. Пропорции сохраняются.
     text = (
         '\\par\n'
-        '\\begin{figure}[H]\n'
+        f'\\begin{{figure}}[{placement}]\n'
         '    \\centering\n'
-        f'    \\includegraphics[width={width}]{{{img_name}}}\n'
+        f'    \\includegraphics[width={width},height=0.8\\textheight,keepaspectratio]{{{img_name}}}\n'
         f'    \\caption{{{caption}}}\n'
         f'    \\label{{{label}}}\n'
         '\\end{figure}\n'
